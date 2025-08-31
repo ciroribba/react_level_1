@@ -1,0 +1,148 @@
+/* ===== VARIABLES CSS ===== */
+:root {
+  /* Colores */
+  --color-primary: #646cff;
+  --color-primary-hover: #646cffaa;
+  --color-react: #61dafb;
+  --color-react-hover: #61dafbaa;
+  --color-text-muted: #888;
+  
+  /* Espaciados */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 20px;
+  --spacing-xxl: 250px;
+  
+  /* Tamaños */
+  --logo-size: 6em;
+  --max-width: 1280px;
+  --gap-standard: 20px;
+  
+  /* Transiciones */
+  --transition-fast: 300ms;
+  --animation-duration: 20s;
+}
+
+/* ===== RESET Y BASE ===== */
+#root {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+/* ===== CLASES UTILITARIAS FLEXBOX ===== */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+/* ===== COMPONENTES ===== */
+.logo {
+  height: var(--logo-size);
+  padding: var(--spacing-md);
+  will-change: filter;
+  transition: filter var(--transition-fast);
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em var(--color-primary-hover));
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em var(--color-react-hover));
+}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.app_main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: var(--spacing-xxl);
+}
+
+.app_main_left,
+.app_main_right,
+.app_main_counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xl);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite var(--animation-duration) linear;
+  }
+}
+
+/* ===== COMPONENTES ADICIONALES ===== */
+.card {
+  padding: var(--spacing-lg);
+}
+
+.read-the-docs {
+  color: var(--color-text-muted);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .app_main {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    height: auto;
+    min-height: 100vh;
+    padding: var(--spacing-md);
+  }
+  
+  .app_main_left,
+  .app_main_right,
+  .app_main_counter {
+    gap: var(--spacing-md);
+  }
+  
+  #root {
+    padding: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    height: 4em;
+    padding: var(--spacing-sm);
+  }
+  
+  .app_main {
+    gap: var(--spacing-md);
+  }
+}
